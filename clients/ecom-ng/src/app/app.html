@@ -1,0 +1,21 @@
+<header class="app-header">
+  <div>
+    <h1>{{ title() }}</h1>
+    <p>E-commerce con microservicios Spring Boot</p>
+  </div>
+
+  <nav>
+    <a routerLink="/productos" routerLinkActive="active">Productos</a>
+    <a routerLink="/categorias" routerLinkActive="active">Categorías</a>
+    @if (auth.isAuthenticated()) {
+      <a routerLink="/carrito" routerLinkActive="active">Carrito</a>
+      <a routerLink="/ordenes" routerLinkActive="active">Órdenes</a>
+      <span class="user">{{ auth.username() }}</span>
+      <button type="button" (click)="logout()">Salir</button>
+    } @else {
+      <a routerLink="/auth" routerLinkActive="active">Login</a>
+    }
+  </nav>
+</header>
+
+<router-outlet />

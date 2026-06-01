@@ -1,0 +1,16 @@
+.ordenes-page { padding: 1rem 2rem; }
+.error { color: #c0392b; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { border-bottom: 1px solid #ddd; padding: 0.75rem; text-align: left; }
+
+.badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  background: #ecf0f1;
+}
+
+.badge.confirmada { background: #d5f5e3; color: #1e8449; }
+.badge.pendiente-pago { background: #fdebd0; color: #b9770e; }
+.badge.cancelada { background: #fadbd8; color: #c0392b; }

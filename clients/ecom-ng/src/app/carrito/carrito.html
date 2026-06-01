@@ -1,0 +1,44 @@
+<section class="carrito-page">
+  <h2>Mi carrito</h2>
+
+  <p *ngIf="loading()">Cargando carrito...</p>
+  <p class="error" *ngIf="error()">{{ error() }}</p>
+  <p class="success" *ngIf="checkoutOk()">{{ checkoutOk() }}</p>
+
+  <ng-container *ngIf="carrito() as c">
+    <p *ngIf="c.items.length === 0">Tu carrito está vacío. <a routerLink="/productos">Ver productos</a></p>
+
+    <table *ngIf="c.items.length > 0">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of c.items">
+          <td>{{ item.nombreProducto }}</td>
+          <td>{{ item.precioUnitario | currency:'PEN':'symbol-narrow' }}</td>
+          <td>
+            <button type="button" (click)="cambiarCantidad(item.productoId, item.cantidad - 1)">−</button>
+            {{ item.cantidad }}
+            <button type="button" (click)="cambiarCantidad(item.productoId, item.cantidad + 1)">+</button>
+          </td>
+          <td>{{ item.subtotalLinea | currency:'PEN':'symbol-narrow' }}</td>
+          <td><button type="button" class="danger" (click)="quitar(item.productoId)">Quitar</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer *ngIf="c.items.length > 0" class="carrito-footer">
+      <strong>Total: {{ c.subtotal | currency:'PEN':'symbol-narrow' }}</strong>
+      <div class="actions">
+        <button type="button" class="secondary" (click)="vaciar()">Vaciar</button>
+        <button type="button" (click)="confirmarCompra()">Confirmar compra</button>
+      </div>
+    </footer>
+  </ng-container>
+</section>

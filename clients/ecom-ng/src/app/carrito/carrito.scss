@@ -1,0 +1,33 @@
+.carrito-page {
+  padding: 1rem 2rem;
+}
+
+.error { color: #c0392b; }
+.success { color: #27ae60; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  border-bottom: 1px solid #ddd;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.carrito-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button.danger { background: #e74c3c; color: #fff; border: none; padding: 0.4rem 0.8rem; cursor: pointer; }
+button.secondary { background: #95a5a6; color: #fff; border: none; padding: 0.4rem 0.8rem; cursor: pointer; }

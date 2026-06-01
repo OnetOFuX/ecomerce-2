@@ -1,0 +1,46 @@
+<section class="productos-page">
+  <div class="page-title">
+    <h2>Catálogo Lizard Store</h2>
+    <button type="button" (click)="cargarProductos()">Recargar</button>
+  </div>
+
+  <p *ngIf="loading()">Cargando productos...</p>
+  <p class="error" *ngIf="error()">{{ error() }}</p>
+  <p class="info" *ngIf="info()">{{ info() }}</p>
+
+  <form *ngIf="puedeGestionarProductos()" class="producto-form" (ngSubmit)="guardarProducto()">
+    <input type="text" name="nombre" placeholder="Nombre" [(ngModel)]="formNombre" required>
+    <input type="text" name="sku" placeholder="SKU" [(ngModel)]="formSku" required>
+    <input type="number" name="precio" placeholder="Precio" [(ngModel)]="formPrecio" step="0.01" required>
+    <input type="number" name="stock" placeholder="Stock" [(ngModel)]="formStock" required>
+    <input type="text" name="descripcion" placeholder="Descripción" [(ngModel)]="formDescripcion">
+
+    <select name="idCategoria" [(ngModel)]="formIdCategoria" required>
+      <option [ngValue]="null">Seleccione categoría</option>
+      <option *ngFor="let categoria of categorias()" [ngValue]="categoria.id">
+        {{ categoria.nombre }}
+      </option>
+    </select>
+
+    <button type="submit">{{ editandoId ? 'Guardar' : 'Agregar' }}</button>
+    <button *ngIf="editandoId" type="button" class="secondary" (click)="cancelarEdicion()">Cancelar</button>
+  </form>
+
+  <div class="product-grid">
+    <article *ngFor="let producto of productos()" class="product-card">
+      <h3>{{ producto.nombre }}</h3>
+      <p class="sku">{{ producto.sku }}</p>
+      <p>{{ producto.descripcion }}</p>
+      <p class="precio">{{ producto.precio | currency:'PEN':'symbol-narrow' }}</p>
+      <p class="stock">Stock: {{ producto.stock ?? 0 }}</p>
+      <p class="categoria">{{ nombreCategoria(producto.idCategoria) }}</p>
+      <div class="card-actions">
+        <button type="button" (click)="agregarAlCarrito(producto)">Agregar al carrito</button>
+        <ng-container *ngIf="puedeGestionarProductos()">
+          <button type="button" class="secondary" (click)="iniciarEdicion(producto)">Editar</button>
+          <button type="button" class="danger" (click)="eliminarProducto(producto.id)">Eliminar</button>
+        </ng-container>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+<section class="ordenes-page">
+  <div class="page-title">
+    <h2>Mis órdenes</h2>
+    <button type="button" (click)="cargar()">Recargar</button>
+  </div>
+
+  <p *ngIf="loading()">Cargando órdenes...</p>
+  <p class="error" *ngIf="error()">{{ error() }}</p>
+
+  <table *ngIf="ordenes().length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Usuario</th>
+        <th>Total</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let orden of ordenes()">
+        <td>{{ orden.id }}</td>
+        <td>{{ orden.usuarioId }}</td>
+        <td>{{ orden.total | currency:'PEN':'symbol-narrow' }}</td>
+        <td><span class="badge" [class]="claseEstado(orden.estado)">{{ orden.estado }}</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading() && ordenes().length === 0">Aún no tienes órdenes.</p>
+</section>
